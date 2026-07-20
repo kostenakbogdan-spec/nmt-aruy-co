@@ -1,0 +1,40 @@
+[
+  {
+    "id": "spec_122",
+    "code": "122",
+    "name": "Комп'ютерні науки",
+    "coefficients": {
+      "ukr_language": 0.3,
+      "math": 0.5,
+      "history": 0.2,
+      "physics": 0.4,
+      "foreign_language": 0.3,
+      "biology": 0.2
+    }
+  },
+  {
+    "id": "spec_222",
+    "code": "222",
+    "name": "Медицина",
+    "coefficients": {
+      "ukr_language": 0.35,
+      "math": 0.4,
+      "history": 0.25,
+      "biology": 0.5,
+      "chemistry": 0.45,
+      "physics": 0.35
+    }
+  },
+  {
+    "id": "spec_081",
+    "code": "081",
+    "name": "Право",
+    "coefficients": {
+      "ukr_language": 0.4,
+      "math": 0.3,
+      "history": 0.45,
+      "foreign_language": 0.4,
+      "biology": 0.2
+    }
+  }
+]

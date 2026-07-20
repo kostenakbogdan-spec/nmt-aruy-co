@@ -1,0 +1,38 @@
+[
+  {
+    "id": "topic_01",
+    "subject": "history",
+    "title": "Стародавня історія України",
+    "week": 1,
+    "status": "completed",
+    "description": "Перші поселення, трипільці, скіфи та ранній залізний вік.",
+    "xp_reward": 50
+  },
+  {
+    "id": "topic_02",
+    "subject": "history",
+    "title": "Київська Держава (Русь-Україна)",
+    "week": 2,
+    "status": "available",
+    "description": "Перші князі, хрещення Русі, розквіт за Ярослава Мудрого.",
+    "xp_reward": 75
+  },
+  {
+    "id": "topic_03",
+    "subject": "history",
+    "title": "Королівство Руське (Галицько-Волинська держава)",
+    "week": 3,
+    "status": "locked",
+    "description": "Данило Романович, боротьба з монголами та занепад.",
+    "xp_reward": 75
+  },
+  {
+    "id": "topic_04",
+    "subject": "ukr_language",
+    "title": "Фонетика. Наголос у словах",
+    "week": 1,
+    "status": "available",
+    "description": "Складні наголоси НМТ та уподібнення приголосних звуків.",
+    "xp_reward": 50
+  }
+]
