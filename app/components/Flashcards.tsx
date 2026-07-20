@@ -3,6 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import cardsData from '@/data/flashcards.json';
 
+interface FlashcardItem {
+  id: string;
+  subject: string;
+  level?: number;
+  question: string;
+  answer: string;
+  hint?: string;
+}
+
 interface FlashcardsProps {
   subject: string;
   onAddXp: (amount: number) => void;
@@ -14,10 +23,9 @@ export default function Flashcards({ subject, onAddXp }: FlashcardsProps) {
   const [sessionXp, setSessionXp] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
 
-  // Фільтруємо картки за обраним предметом
-  const filteredCards = cardsData.filter((card) => card.subject === subject);
+  const allCards = cardsData as unknown as FlashcardItem[];
+  const filteredCards = allCards.filter((card) => card.subject === subject);
 
-  // Скидаємо стан при зміні предмета
   useEffect(() => {
     setCurrentIndex(0);
     setIsFlipped(false);
