@@ -7,11 +7,12 @@ interface Specialty {
   id: string;
   code: string;
   name: string;
-  coefficients: Record<string, number>;
+  coefficients: Record<string, number | undefined>;
 }
 
 export default function Calculator() {
-  const [selectedSpecId, setSelectedSpecId] = useState<string>(specialtiesData[0].id);
+  const specialties = specialtiesData as unknown as Specialty[];
+  const [selectedSpecId, setSelectedSpecId] = useState<string>(specialties[0]?.id || '');
   const [scores, setScores] = useState({
     ukr_language: 150,
     math: 150,
@@ -20,16 +21,16 @@ export default function Calculator() {
   });
   const [fourthSubjectKey, setFourthSubjectKey] = useState<string>('physics');
 
-  const currentSpec = specialtiesData.find((s) => s.id === selectedSpecId) as Specialty;
+  const currentSpec = specialties.find((s) => s.id === selectedSpecId);
 
   // Формула розрахунку конкурсного бала
   const calculateScore = () => {
     if (!currentSpec) return 0;
 
-    const k1 = currentSpec.coefficients.ukr_language || 0.2;
-    const k2 = currentSpec.coefficients.math || 0.2;
-    const k3 = currentSpec.coefficients.history || 0.2;
-    const k4 = currentSpec.coefficients[fourthSubjectKey] || 0.2;
+    const k1 = currentSpec.coefficients.ukr_language ?? 0.2;
+    const k2 = currentSpec.coefficients.math ?? 0.2;
+    const k3 = currentSpec.coefficients.history ?? 0.2;
+    const k4 = currentSpec.coefficients[fourthSubjectKey] ?? 0.2;
 
     const sumCoeffs = k1 + k2 + k3 + k4;
     
@@ -61,7 +62,7 @@ export default function Calculator() {
           onChange={(e) => setSelectedSpecId(e.target.value)}
           className="w-full p-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
         >
-          {specialtiesData.map((spec) => (
+          {specialties.map((spec) => (
             <option key={spec.id} value={spec.id}>
               {spec.code} — {spec.name}
             </option>
